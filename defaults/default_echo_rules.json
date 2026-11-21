@@ -1,0 +1,13 @@
+{
+	"text": "1. В конференции {echoname} обсуждаются следующие вопросы:\n  1. Котики и всё что с ними связано.\n1. В конференции {echoname} недопустимы:\n   1. оффтопик\n   1. оскорбления\n   1. спам\n   1. коммерческая деятельность\n   1. Сообщения, сгенерированные LLM (большими зыковыми моделями)\n1. Заголовок (subject) сообщения должен отражать суть сообщения",
+	"parameters": {
+		"min_moderators": "1",
+		"max_moderators": "3",
+		"announcements_enable": "false",
+		"announcements_max_for_address": "1",
+		"refill_days": "3",
+		"max_message_size": "1048576",
+		"max_attachments_per_message": "10",
+		"max_attachment_size": "5242880"
+	}
+}
