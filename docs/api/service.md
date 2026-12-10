@@ -37,6 +37,7 @@ client2 => node2
 	type: 'pubkey',
 	address: ':0:1:22',
 	requestor_pubkey: '...key',
+	requestor_kem_key: '...ML-KEM-768 key (optional)',
    }]
 }
 <=
@@ -58,6 +59,7 @@ node2 => node1
             address: ':0:1:22',
             requestor_address: ':0:2:11',
             requestor_pubkey: '...key',
+            requestor_kem_key: '...ML-KEM-768 key (optional)',
         }
     }]
 }
@@ -78,9 +80,11 @@ node1 => node2
             action: 'response',
             address: ':0:1:22',
             sign_public_key: '...key',
+            kem_public_key: '...ML-KEM-768 key (optional)',
             key_thumbprint: '...',
             requestor_address: ':0:2:11',
             requestor_pubkey: '...key',
+            requestor_kem_key: '...ML-KEM-768 key (optional)',
         }
     }]
 }
@@ -103,7 +107,7 @@ fmclient: таблица `pubkeys`). Если ключа нет и в кэше �
     broadcast_type: 'PUBKEYS',
     nonce: '...',
     users: [
-        { address: ':0:1:22', sign_public_key: '...', key_thumbprint: '...' }
+        { address: ':0:1:22', sign_public_key: '...', kem_public_key: '...', key_thumbprint: '...' }
     ]
 }
 ```
@@ -121,6 +125,10 @@ fmclient: таблица `pubkeys`). Если ключа нет и в кэше �
   сообщение при этом может быть потеряно — основной путь PUBKEYS такого не
   допускает.
 
-Узел хранит публичные ключи пользователей в `pubkey_cache`; `allow_pubkey_requests`
-управляет автоматической выдачей ключа другим узлам. Для клиента `fmclient
-pubkey list` показывает локально сохранённые ключи.
+Узел хранит публичные Ed25519 ключи пользователей в `pubkey_cache`, а ML-KEM-768
+ключи — в `kem_keys` (миграция 046); `allow_pubkey_requests` управляет
+автоматической выдачей ключа другим узлам. Новые клиенты передают
+`requestor_kem_key` в запросе и получают `kem_public_key` в ответе, поэтому
+netmail между ними шифруется гибридным JWE v2; при отсутствии ML-KEM ключа
+используется совместимый JWE v1. Для клиента `fmclient pubkey list` показывает
+локально сохранённые ключи.

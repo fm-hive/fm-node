@@ -46,6 +46,8 @@ data: {
     protocol: 'http',             # транспорт: http/files
     services: ['recover'],        # опционально: флаг recover-узла
     open_node: true,              # узел открыт для новых подключений
+    sign_public_key: '...',       # Ed25519 ключ ноды (base64)
+    kem_public_key: '...',        # ML-KEM-768 ключ ноды (base64, опционально)
     nonce: 'a1b2c3d4...'         # уникальный идентификатор для dedup
 }
 ```
@@ -194,7 +196,7 @@ HELLO шлётся только при старте).
 
 ### `request: "nodes"`
 
-Возвращает список узлов с полями `address`, `url`, `is_recover_node`, `last_seen`, `sign_public_key`.
+Возвращает список узлов с полями `address`, `url`, `is_recover_node`, `last_seen`, `sign_public_key`, `kem_public_key` (ML-KEM-768) и (для админов) списком клиентов с их ключами.
 
 ## Конфигурация
 

@@ -67,6 +67,7 @@ message:
     to: ':0:2:11',
     address: ':0:1:22',
     requestor_pubkey: '...key',
+    requestor_kem_key: '...ML-KEM-768 key (optional)',
     pubkey: '....'
   }
 }

@@ -47,3 +47,8 @@ location /other_path/app/ {
 без таблицы типов nginx отдаёт js/css как `text/plain` (`default_type`), и
 браузер блокирует модульные скрипты. При проксировании в ноду типы
 проставляет сама нода.
+
+### Прокси и VPN
+
+Исходящие соединения ноды можно пустить через HTTP/SOCKS5-прокси или VPN.
+Примеры и различия с reverse proxy: [service/proxy.md](service/proxy.md).
